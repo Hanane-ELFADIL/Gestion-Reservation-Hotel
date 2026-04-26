@@ -16,7 +16,7 @@
 
 ---
 
-## 🎯 Aperçu
+##  Aperçu
 
 Ce projet est une application web MVC permettant à un hôtel de gérer ses chambres et ses réservations. Elle propose deux espaces distincts selon le rôle de l'utilisateur connecté :
 
@@ -37,7 +37,7 @@ Ce projet est une application web MVC permettant à un hôtel de gérer ses cham
 - Annulation d'une réservation
 - Consultation du profil personnel
 
-### 🛠 Espace Administrateur
+###  Espace Administrateur
 - Tableau de bord avec statistiques en temps réel
 - Gestion des chambres : ajout, modification, suppression
 - Gestion des réservations : confirmation, annulation, clôture
