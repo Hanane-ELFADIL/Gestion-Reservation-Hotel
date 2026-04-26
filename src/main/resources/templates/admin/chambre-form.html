@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Chambre</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body { background-color: #F5F5DC; }
+        .navbar { background-color: #8B5A2B !important; }
+        .navbar-brand, .nav-link { color: white !important; }
+        .card { border: none; border-radius: 10px; box-shadow: 0 2px 10px rgba(139, 90, 43, 0.15); }
+        .btn-primary { background-color: #8B5A2B; border-color: #8B5A2B; }
+        .btn-primary:hover { background-color: #6B4423; border-color: #6B4423; }
+        .form-control:focus { border-color: #8B5A2B; box-shadow: 0 0 0 0.2rem rgba(139, 90, 43, 0.25); }
+        .sidebar { background-color: #8B5A2B; min-height: calc(100vh - 56px); padding-top: 20px; }
+        .sidebar a { color: white; display: block; padding: 12px 20px; text-decoration: none; }
+        .sidebar a:hover { background-color: #6B4423; }
+        .sidebar a.active { background-color: #6B4423; border-left: 4px solid white; }
+        .sidebar i { margin-right: 10px; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#"><i class="bi bi-building"></i> Hotel Admin</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" th:href="@{/logout}"><i class="bi bi-box-arrow-right"></i> Deconnexion</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-2 sidebar">
+            <a href="/admin/dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a>
+            <a href="/admin/chambres" class="active"><i class="bi bi-door-open"></i> Chambres</a>
+            <a href="/admin/reservations"><i class="bi bi-calendar-check"></i> Reservations</a>
+            <a href="/admin/clients"><i class="bi bi-people"></i> Clients</a>
+        </div>
+        <div class="col-md-10 p-4">
+            <h2 class="mb-4" th:text="${chambre.id != null ? 'Modifier la Chambre' : 'Ajouter une Chambre'}"></h2>
+
+            <div class="card">
+                <div class="card-body">
+                    <form th:action="@{/admin/chambres/sauvegarder}" th:object="${chambre}" method="post">
+                        <input type="hidden" th:field="*{id}">
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Numero de chambre</label>
+                                <input type="text" th:field="*{numero}" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Type</label>
+                                <select th:field="*{type}" class="form-control" required>
+                                    <option value="">Choisir...</option>
+                                    <option value="Simple">Simple</option>
+                                    <option value="Double">Double</option>
+                                    <option value="Suite">Suite</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Prix par nuit (DH)</label>
+                                <input type="number" th:field="*{prix}" class="form-control" step="0.01" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Image URL</label>
+                                <input type="text" th:field="*{image}" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea th:field="*{description}" class="form-control" rows="3"></textarea>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" th:field="*{disponible}" class="form-check-input">
+                            <label class="form-check-label">Disponible</label>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i> Sauvegarder
+                            </button>
+                            <a th:href="@{/admin/chambres}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Retour
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

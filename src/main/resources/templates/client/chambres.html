@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chambres - Hotel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body { background-color: #F5F5DC; }
+        .navbar { background-color: #8B5A2B !important; }
+        .navbar-brand, .nav-link { color: white !important; }
+        .card { border: none; border-radius: 10px; box-shadow: 0 2px 10px rgba(139, 90, 43, 0.15); }
+        .btn-primary { background-color: #8B5A2B; border-color: #8B5A2B; }
+        .btn-primary:hover { background-color: #6B4423; border-color: #6B4423; }
+        .form-control:focus { border-color: #8B5A2B; box-shadow: 0 0 0 0.2rem rgba(139, 90, 43, 0.25); }
+        .chambre-card { transition: transform 0.3s; }
+        .chambre-card:hover { transform: translateY(-5px); }
+        .chambre-img { height: 200px; object-fit: cover; background-color: #ddd; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="#"><i class="bi bi-building"></i> Hotel Reservation</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" th:href="@{/client/accueil}"><i class="bi bi-house"></i> Accueil</a>
+            <a class="nav-link" th:href="@{/client/chambres}"><i class="bi bi-door-open"></i> Chambres</a>
+            <a class="nav-link" th:href="@{/client/mes-reservations}"><i class="bi bi-calendar"></i> Mes Reservations</a>
+            <a class="nav-link" th:href="@{/logout}"><i class="bi bi-box-arrow-right"></i> Deconnexion</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <div class="card p-4 mb-4">
+        <h4><i class="bi bi-search"></i> Rechercher par dates</h4>
+        <form th:action="@{/client/chambres}" method="get" class="row g-3 mt-2">
+            <div class="col-md-4">
+                <label class="form-label">Date d'arrivee</label>
+                <input type="date" name="dateArrivee" th:value="${dateArrivee}" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Date de depart</label>
+                <input type="date" name="dateDepart" th:value="${dateDepart}" class="form-control" required>
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-search"></i> Rechercher
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <h3 class="mb-4">
+        <span th:if="${dateArrivee != null}">Chambres disponibles du <span th:text="${dateArrivee}"></span> au <span th:text="${dateDepart}"></span></span>
+        <span th:unless="${dateArrivee != null}">Toutes les chambres</span>
+    </h3>
+
+    <div class="row">
+        <div class="col-md-4 mb-4" th:each="chambre : ${chambres}">
+            <div class="card chambre-card h-100">
+                <div class="chambre-img d-flex align-items-center justify-content-center">
+                    <i class="bi bi-door-open" style="font-size: 4rem; color: #8B5A2B;"></i>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title" th:text="'Chambre ' + ${chambre.numero}"></h5>
+                    <p class="card-text">
+                        <span class="badge bg-secondary" th:text="${chambre.type}"></span><br>
+                        <span th:text="${chambre.description}"></span>
+                    </p>
+                    <p class="h5" style="color: #8B5A2B;" th:text="${chambre.prix + ' DH / nuit'}"></p>
+                    <a th:href="@{/client/reserver/{id}(id=${chambre.id}, dateArrivee=${dateArrivee}, dateDepart=${dateDepart})}"
+                       class="btn btn-primary w-100">
+                        <i class="bi bi-calendar-plus"></i> Reserver
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${#lists.isEmpty(chambres)}" class="alert alert-warning">
+        <i class="bi bi-exclamation-triangle"></i> Aucune chambre disponible pour ces dates.
+    </div>
+</div>
+</body>
+</html>

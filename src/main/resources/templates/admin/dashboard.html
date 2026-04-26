@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body { background-color: #F5F5DC; }
+        .navbar { background-color: #8B5A2B !important; }
+        .navbar-brand, .nav-link { color: white !important; }
+        .nav-link:hover { color: #F5F5DC !important; }
+        .card { border: none; border-radius: 10px; box-shadow: 0 2px 10px rgba(139, 90, 43, 0.15); }
+        .card-stat { text-align: center; padding: 20px; }
+        .card-stat i { font-size: 2.5rem; color: #8B5A2B; }
+        .card-stat h3 { color: #8B5A2B; margin: 10px 0 5px; }
+        .table { background-color: white; }
+        .badge-en-attente { background-color: #FFA500; }
+        .badge-confirmee { background-color: #28a745; }
+        .badge-annulee { background-color: #dc3545; }
+        .sidebar { background-color: #8B5A2B; min-height: calc(100vh - 56px); padding-top: 20px; }
+        .sidebar a { color: white; display: block; padding: 12px 20px; text-decoration: none; }
+        .sidebar a:hover { background-color: #6B4423; }
+        .sidebar a.active { background-color: #6B4423; border-left: 4px solid white; }
+        .sidebar i { margin-right: 10px; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#"><i class="bi bi-building"></i> Hotel Admin</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" th:href="@{/logout}"><i class="bi bi-box-arrow-right"></i> Deconnexion</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-2 sidebar">
+            <a href="/admin/dashboard" class="active"><i class="bi bi-speedometer2"></i> Dashboard</a>
+            <a href="/admin/chambres"><i class="bi bi-door-open"></i> Chambres</a>
+            <a href="/admin/reservations"><i class="bi bi-calendar-check"></i> Reservations</a>
+            <a href="/admin/clients"><i class="bi bi-people"></i> Clients</a>
+        </div>
+        <div class="col-md-10 p-4">
+            <h2 class="mb-4">Dashboard</h2>
+
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="card card-stat">
+                        <i class="bi bi-door-open"></i>
+                        <h3 th:text="${totalChambres}">0</h3>
+                        <p class="text-muted mb-0">Chambres</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-stat">
+                        <i class="bi bi-calendar-check"></i>
+                        <h3 th:text="${totalReservations}">0</h3>
+                        <p class="text-muted mb-0">Reservations</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-stat">
+                        <i class="bi bi-people"></i>
+                        <h3 th:text="${totalClients}">0</h3>
+                        <p class="text-muted mb-0">Clients</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Reservations Recentes</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-striped">
+                        <thead>
+                        <tr>
+                            <th>Client</th>
+                            <th>Chambre</th>
+                            <th>Arrivee</th>
+                            <th>Depart</th>
+                            <th>Statut</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="res : ${reservationsRecentes}">
+                            <td th:text="${res.client.nom + ' ' + res.client.prenom}"></td>
+                            <td th:text="${res.chambre.numero}"></td>
+                            <td th:text="${res.dateArrivee}"></td>
+                            <td th:text="${res.dateDepart}"></td>
+                            <td>
+                                <span class="badge badge-en-attente" th:if="${res.statut == 'EN_ATTENTE'}">En attente</span>
+                                <span class="badge badge-confirmee" th:if="${res.statut == 'CONFIRMEE'}">Confirmee</span>
+                                <span class="badge badge-annulee" th:if="${res.statut == 'ANNULEE'}">Annulee</span>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
