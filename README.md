@@ -122,7 +122,7 @@ src/
 
 **1. Cloner le dépôt**
 ```bash
-git clone https://github.com/votre-username/hotel-reservation.git
+git clone https://github.com/Hanane-ELFADIL/Gestion-Reservation-Hotel.git
 cd hotel-reservation
 ```
 
