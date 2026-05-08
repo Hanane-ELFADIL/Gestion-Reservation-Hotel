@@ -1,6 +1,6 @@
 #  Système de Gestion des Réservations — Hôtel Élégance
 
-> Application web complète de gestion des réservations hôtelières développée avec **Spring Boot 3**, **Spring MVC**, **Thymeleaf**, **Spring Security** et **Spring Data JPA / Hibernate**.
+> Application web complète de gestion des réservations hôtelières développée avec **Spring Boot 3**, **Spring MVC**, **Thymeleaf**, **Spring Security** et **Spring Data JPA / Hibernate** .
 
 ---
 
